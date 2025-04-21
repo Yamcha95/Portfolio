@@ -1,0 +1,177 @@
+/* Responsive Styles */
+
+/* Large devices (desktops, less than 1200px) */
+@media (max-width: 1199.98px) {
+  html {
+    font-size: 60%;
+  }
+
+  .hero h2 {
+    font-size: 4.5rem;
+  }
+
+  .about-content {
+    gap: 3rem;
+  }
+}
+
+/* Medium devices (tablets, less than 992px) */
+@media (max-width: 991.98px) {
+  html {
+    font-size: 58%;
+  }
+
+  .hero h2 {
+    font-size: 4rem;
+  }
+
+  .about-content {
+    flex-direction: column;
+  }
+
+  .about-image {
+    max-width: 40rem;
+    margin: 0 auto;
+  }
+
+  .contact-content {
+    flex-direction: column;
+  }
+
+  .contact-info,
+  .contact-form {
+    max-width: 60rem;
+    margin: 0 auto;
+  }
+
+  .contact-info {
+    margin-bottom: 4rem;
+  }
+
+  .timeline-date {
+    position: relative;
+    width: auto;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+  }
+
+  .timeline-content {
+    margin-left: 0;
+  }
+
+  .education-item {
+    flex-direction: column;
+  }
+
+  .education-year {
+    margin-bottom: 1.5rem;
+    align-self: flex-start;
+  }
+
+  .education-content {
+    margin-left: 0;
+  }
+}
+
+/* Small devices (landscape phones, less than 768px) */
+@media (max-width: 767.98px) {
+  html {
+    font-size: 56%;
+  }
+
+  header {
+    padding: 1rem 0;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  nav {
+    position: fixed;
+    top: 6rem;
+    left: 0;
+    width: 100%;
+    background-color: white;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    padding: 2rem 0;
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+  }
+
+  nav.active {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  nav ul li {
+    margin: 1rem 0;
+  }
+
+  .hero h2 {
+    font-size: 3.5rem;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(auto-fill, minmax(25rem, 1fr));
+  }
+
+  .carousel-control.prev {
+    left: 0;
+  }
+
+  .carousel-control.next {
+    right: 0;
+  }
+
+  footer .container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .social-links {
+    margin-top: 2rem;
+  }
+
+  .social-links a:first-child {
+    margin-left: 0;
+  }
+}
+
+/* Extra small devices (portrait phones, less than 576px) */
+@media (max-width: 575.98px) {
+  html {
+    font-size: 54%;
+  }
+
+  .hero h2 {
+    font-size: 3rem;
+  }
+
+  section {
+    padding: 6rem 0;
+  }
+
+  .projects-filter {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .filter-btn {
+    margin: 0.5rem 0;
+    width: 20rem;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

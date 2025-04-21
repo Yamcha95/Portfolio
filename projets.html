@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mes projets - Développeur web et mobile">
+    <title>Projets | Mehdi Beghdadi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <!-- Préchargement des polices pour améliorer les performances -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"></noscript>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><a href="index.html">Mehdi Beghdadi</a></h1>
+            <nav>
+                <ul>
+                    <li><a href="a-propos.html">A propos</a></li>
+                    <li><a href="projets.html" class="active">Projets</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="projects-section">
+            <div class="container">
+                <h2>Mes Projets</h2>
+                <div class="projects-filter">
+                    <button class="filter-btn active" data-filter="all">Tous</button>
+                    <button class="filter-btn" data-filter="web">Web</button>
+                    <button class="filter-btn" data-filter="mobile">Mobile</button>
+                    <button class="filter-btn" data-filter="other">Autres</button>
+                </div>
+                <div class="projects-grid">
+                    <div class="project-card" data-category="web">
+                        <div class="project-image">
+                            <img src="/placeholder.svg?height=300&width=400" alt="Projet E-commerce" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Site E-commerce</h3>
+                            <p>Développement d'une plateforme e-commerce complète avec système de paiement intégré.</p>
+                            <div class="project-tech">
+                                <span>React</span>
+                                <span>Node.js</span>
+                                <span>MongoDB</span>
+                            </div>
+                            <a href="#" class="btn-small">Voir le projet</a>
+                        </div>
+                    </div>
+                    <div class="project-card" data-category="mobile">
+                        <div class="project-image">
+                            <img src="/placeholder.svg?height=300&width=400" alt="Application mobile" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Application de fitness</h3>
+                            <p>Application mobile permettant de suivre ses activités sportives et son alimentation.</p>
+                            <div class="project-tech">
+                                <span>Flutter</span>
+                                <span>Firebase</span>
+                            </div>
+                            <a href="#" class="btn-small">Voir le projet</a>
+                        </div>
+                    </div>
+                    <div class="project-card" data-category="web">
+                        <div class="project-image">
+                            <img src="/placeholder.svg?height=300&width=400" alt="Dashboard" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Dashboard analytique</h3>
+                            <p>Interface d'administration pour visualiser et analyser des données en temps réel.</p>
+                            <div class="project-tech">
+                                <span>Vue.js</span>
+                                <span>D3.js</span>
+                                <span>Express</span>
+                            </div>
+                            <a href="#" class="btn-small">Voir le projet</a>
+                        </div>
+                    </div>
+                    <div class="project-card" data-category="other">
+                        <div class="project-image">
+                            <img src="/placeholder.svg?height=300&width=400" alt="API REST" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>API REST</h3>
+                            <p>Développement d'une API RESTful pour la gestion de ressources.</p>
+                            <div class="project-tech">
+                                <span>Java</span>
+                                <span>Spring Boot</span>
+                                <span>PostgreSQL</span>
+                            </div>
+                            <a href="#" class="btn-small">Voir le projet</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Portfolio. Tous droits réservés.</p>
+            <div class="social-links">
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js" defer></script>
+</body>
+</html>
+
