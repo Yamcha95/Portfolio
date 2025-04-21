@@ -1,30 +1,26 @@
-# Portfolio with Skills Carousel
+# 🌐 Mon Portfolio
 
-*Automatically synced with your [v0.dev](https://v0.dev) deployments*
+Bienvenue sur le dépôt de mon portfolio personnel !  
+Ce site présente mon parcours, mes compétences, mes projets ainsi que mes expériences dans le domaine du développement web.
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/beghdadimehdi95-gmailcoms-projects/v0-portfolio-with-skills-carousel)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.dev-black?style=for-the-badge)](https://v0.dev/chat/projects/ntM6yp8ikB0)
+🔗 [Voir le portfolio en ligne](https://v0-portfolio-with-skills-carousel.vercel.app)
 
-## Overview
+---
 
-This repository will stay in sync with your deployed chats on [v0.dev](https://v0.dev).
-Any changes you make to your deployed app will be automatically pushed to this repository from [v0.dev](https://v0.dev).
+## ✨ Fonctionnalités
 
-## Deployment
+- Présentation personnelle et professionnelle
+- Parcours académique et professionnel
+- Projets réalisés avec détails techniques
+- Compétences techniques (Front-end, Back-end, Outils, etc.)
+- Section contact
 
-Your project is live at:
+---
 
-**[https://vercel.com/beghdadimehdi95-gmailcoms-projects/v0-portfolio-with-skills-carousel](https://vercel.com/beghdadimehdi95-gmailcoms-projects/v0-portfolio-with-skills-carousel)**
+## 🛠️ Technologies utilisées
 
-## Build your app
+- HTML5 / CSS3
+- JavaScript
+- Hébergement : [Vercel](https://vercel.com)
 
-Continue building your app on:
-
-**[https://v0.dev/chat/projects/ntM6yp8ikB0](https://v0.dev/chat/projects/ntM6yp8ikB0)**
-
-## How It Works
-
-1. Create and modify your project using [v0.dev](https://v0.dev)
-2. Deploy your chats from the v0 interface
-3. Changes are automatically pushed to this repository
-4. Vercel deploys the latest version from this repository
+---
