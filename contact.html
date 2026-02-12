@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,24 +10,30 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
     <!-- Préchargement des polices pour améliorer les performances -->
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"></noscript>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+        as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
+    </noscript>
 </head>
+
 <body>
     <header>
         <div class="container">
-            <h1><a href="index.html">Mehdi Beghdadi</a></h1>
+            <div class="logo">
+                <a href="index.html">
+                    <img src="./assets/images/MB_logo.png" alt="Logo MB" class="logo-img">
+                </a>
+            </div>
             <nav>
-                <ul>
-                    <li><a href="a-propos.html">A propos</a></li>
+                <ul class="nav-links">
+                    <li><a href="a-propos.html">À propos</a></li>
                     <li><a href="projets.html">Projets</a></li>
-                    <li><a href="contact.html" class="active">Contact</a></li>
+                    <li><a href="contact.html">Contact</a></li>
                 </ul>
             </nav>
             <div class="menu-toggle">
-                <span></span>
-                <span></span>
-                <span></span>
+                <span></span><span></span><span></span>
             </div>
         </div>
     </header>
@@ -38,7 +45,8 @@
                 <div class="contact-content">
                     <div class="contact-info">
                         <h3>Informations de contact</h3>
-                        <p>N'hésitez pas à me contacter pour discuter de vos projets ou pour toute autre information.</p>
+                        <p>N'hésitez pas à me contacter pour discuter de vos projets ou pour toute autre information.
+                        </p>
                         <ul class="contact-details">
                             <li>
                                 <strong>Email:</strong>
@@ -46,11 +54,13 @@
                             </li>
                             <li>
                                 <strong>LinkedIn:</strong>
-                                <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer">linkedin.com/in/username</a>
+                                <a href="https://linkedin.com/" target="_blank"
+                                    rel="noopener noreferrer">linkedin.com/in/username</a>
                             </li>
                             <li>
                                 <strong>GitHub:</strong>
-                                <a href="https://github.com/" target="_blank" rel="noopener noreferrer">github.com/username</a>
+                                <a href="https://github.com/" target="_blank"
+                                    rel="noopener noreferrer">github.com/username</a>
                             </li>
                         </ul>
                     </div>
@@ -87,12 +97,13 @@
             <p>&copy; 2025 Portfolio. Tous droits réservés.</p>
             <div class="social-links">
                 <a href="https://github.com/Yamcha95" target="_blank" rel="noopener noreferrer">GitHub</a>
-                <a href="https://www.linkedin.com/in/mehdi-beghdadi-ab6a04201/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://www.linkedin.com/in/mehdi-beghdadi-ab6a04201/" target="_blank"
+                    rel="noopener noreferrer">LinkedIn</a>
             </div>
         </div>
     </footer>
 
     <script src="js/script.js" defer></script>
 </body>
-</html>
 
+</html>

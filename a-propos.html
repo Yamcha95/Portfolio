@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,39 +10,53 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
     <!-- Préchargement des polices pour améliorer les performances -->
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"></noscript>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+        as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
+    </noscript>
 </head>
+
 <body>
-    <header>
+<header>
         <div class="container">
-            <h1><a href="index.html">Mehdi Beghdadi</a></h1>
+            <div class="logo">
+                <a href="index.html">
+                    <img src="./assets/images/MB_logo.png" alt="Logo MB" class="logo-img">
+                </a>
+            </div>
             <nav>
-                <ul>
-                    <li><a href="a-propos.html" class="active">A propos</a></li>
+                <ul class="nav-links">
+                    <li><a href="a-propos.html">À propos</a></li>
                     <li><a href="projets.html">Projets</a></li>
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
             </nav>
             <div class="menu-toggle">
-                <span></span>
-                <span></span>
-                <span></span>
+                <span></span><span></span><span></span>
             </div>
         </div>
     </header>
 
-    <main>
-        <section class="about-section">
+    <main class="about-page-content">
+        <section class="about-hero">
             <div class="container">
-                <h2>À propos de moi</h2>
-                <div class="about-content">
-                    <div class="about-image">
-                        <img src="/placeholder.svg?height=300&width=300" alt="Photo de profil" loading="lazy">
+                <div class="about-grid">
+                    <div class="about-image-wrapper">
+                        <div class="chrome-border">
+                            <img src="./assets/images/photo-mehdi.jpg" alt="Mehdi Beghdadi" class="profile-img">
+                        </div>
                     </div>
-                    <div class="about-text">
-                        <p>Bonjour, je suis Mehdi Beghdadi, développeur passionné par la création d'applications web et mobiles innovantes. Mon parcours m'a permis d'acquérir une solide expérience dans différents langages de programmation et technologies.</p>
-                        <p>Je m'efforce de créer des solutions élégantes et performantes qui répondent aux besoins des utilisateurs tout en respectant les meilleures pratiques de développement.</p>
+                    <div class="about-text-content">
+                        <span class="badge">Qui suis-je ?</span>
+                        <h2>Mehdi Beghdadi</h2>
+                        <p class="lead">Développeur Fullstack & Architecte Solutions.</p>
+                        <p>Passionné par l'alliance entre le design épuré et la puissance technique, je transforme des
+                            idées complexes en expériences numériques fluides.</p>
+                        <div class="about-stats">
+                            <div class="stat-item"><strong>5+</strong><span>Années</span></div>
+                            <div class="stat-item"><strong>20+</strong><span>Projets</span></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -49,132 +64,50 @@
 
         <section class="skills-section">
             <div class="container">
-                <h2>Compétences</h2>
-                <div class="skills-content">
-                    <p>Je maîtrise plusieurs langages de programmation et technologies, me permettant de m'adapter à différents types de projets :</p>
-                    
-                    <div class="carousel-container">
-                        <div class="carousel-wrapper">
-                            <div class="carousel">
-                                <div class="carousel-item">
-                                    <img src="/placeholder.svg?height=80&width=80" alt="HTML" data-tech="HTML">
-                                    <p>HTML</p>
-                                </div>
-                                <div class="carousel-item">
-                                    <img src="/placeholder.svg?height=80&width=80" alt="CSS" data-tech="CSS">
-                                    <p>CSS</p>
-                                </div>
-                                <div class="carousel-item">
-                                    <img src="/placeholder.svg?height=80&width=80" alt="JavaScript" data-tech="JavaScript">
-                                    <p>JavaScript</p>
-                                </div>
-                                <div class="carousel-item">
-                                    <img src="/placeholder.svg?height=80&width=80" alt="Java" data-tech="Java">
-                                    <p>Java</p>
-                                </div>
-                                <div class="carousel-item">
-                                    <img src="/placeholder.svg?height=80&width=80" alt="Python" data-tech="Python">
-                                    <p>Python</p>
-                                </div>
-                                <div class="carousel-item">
-                                    <img src="/placeholder.svg?height=80&width=80" alt="PHP" data-tech="PHP">
-                                    <p>PHP</p>
-                                </div>
-                                <div class="carousel-item">
-                                    <img src="/placeholder.svg?height=80&width=80" alt="MySQL" data-tech="MySQL">
-                                    <p>MySQL</p>
-                                </div>
-                                <div class="carousel-item">
-                                    <img src="/placeholder.svg?height=80&width=80" alt="MongoDB" data-tech="MongoDB">
-                                    <p>MongoDB</p>
-                                </div>
-                                <div class="carousel-item">
-                                    <img src="/placeholder.svg?height=80&width=80" alt="PostgreSQL" data-tech="PostgreSQL">
-                                    <p>PostgreSQL</p>
-                                </div>
-                                <div class="carousel-item">
-                                    <img src="/placeholder.svg?height=80&width=80" alt="Docker" data-tech="Docker">
-                                    <p>Docker</p>
-                                </div>
-                                <div class="carousel-item">
-                                    <img src="/placeholder.svg?height=80&width=80" alt="Kafka" data-tech="Kafka">
-                                    <p>Kafka</p>
-                                </div>
+                <h2 class="section-title">Stack Technique</h2>
+                <div class="carousel-container chrome-glass">
+                    <div class="carousel-wrapper">
+                        <div class="carousel">
+                            <div class="carousel-item">
+                                <i class="fab fa-js-square"></i>
+                                <p>JavaScript</p>
                             </div>
                         </div>
-                        <button class="carousel-control prev" aria-label="Précédent">&#10094;</button>
-                        <button class="carousel-control next" aria-label="Suivant">&#10095;</button>
                     </div>
+                    <button class="carousel-control prev">&#10094;</button>
+                    <button class="carousel-control next">&#10095;</button>
                 </div>
             </div>
         </section>
 
         <section class="experience-section">
             <div class="container">
-                <h2>Expérience</h2>
-                <div class="timeline">
-                    <div class="timeline-item">
-                        <div class="timeline-date">2023 - Présent</div>
-                        <div class="timeline-content">
+                <h2 class="section-title">Parcours</h2>
+                <div class="timeline-modern">
+                    <div class="timeline-item-modern">
+                        <div class="time-mark">2023 - Présent</div>
+                        <div class="content-card">
                             <h3>Développeur Full Stack</h3>
-                            <p>Entreprise XYZ</p>
-                            <ul>
-                                <li>Développement d'applications web avec React et Node.js</li>
-                                <li>Mise en place d'une architecture microservices</li>
-                                <li>Optimisation des performances et de l'expérience utilisateur</li>
-                            </ul>
+                            <span class="company">Entreprise XYZ</span>
+                            <p>Architecture microservices et optimisation haute performance.</p>
                         </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-date">2021 - 2023</div>
-                        <div class="timeline-content">
-                            <h3>Développeur Backend</h3>
-                            <p>Entreprise ABC</p>
-                            <ul>
-                                <li>Conception et développement d'APIs RESTful</li>
-                                <li>Gestion de bases de données SQL et NoSQL</li>
-                                <li>Intégration de systèmes de paiement</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="education-section">
-            <div class="container">
-                <h2>Formation</h2>
-                <div class="education-item">
-                    <div class="education-year">2021</div>
-                    <div class="education-content">
-                        <h3>Master en Informatique</h3>
-                        <p>Université XYZ</p>
-                        <p>Spécialisation en développement web et mobile</p>
-                    </div>
-                </div>
-                <div class="education-item">
-                    <div class="education-year">2019</div>
-                    <div class="education-content">
-                        <h3>Licence en Informatique</h3>
-                        <p>Université ABC</p>
-                        <p>Programmation et algorithmique</p>
                     </div>
                 </div>
             </div>
         </section>
     </main>
-
     <footer>
         <div class="container">
             <p>&copy; 2025 Portfolio. Tous droits réservés.</p>
             <div class="social-links">
                 <a href="https://github.com/Yamcha95" target="_blank" rel="noopener noreferrer">GitHub</a>
-                <a href="https://www.linkedin.com/in/mehdi-beghdadi-ab6a04201/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://www.linkedin.com/in/mehdi-beghdadi-ab6a04201/" target="_blank"
+                    rel="noopener noreferrer">LinkedIn</a>
             </div>
         </div>
     </footer>
 
     <script src="js/script.js" defer></script>
 </body>
-</html>
 
+</html>

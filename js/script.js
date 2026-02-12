@@ -34,18 +34,16 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Gestion du header au défilement
-  window.addEventListener("scroll", () => {
+  window.addEventListener('scroll', () => {
+    const header = document.querySelector('header');
     if (window.scrollY > 50) {
-      header.style.padding = "1rem 0"
-      header.style.boxShadow = "0 2px 10px rgba(0, 0, 0, 0.1)"
+      header.style.padding = '0.5rem 0';
+      header.style.background = 'rgba(0, 0, 0, 0.95)';
     } else {
-      header.style.padding = "1.5rem 0"
-      header.style.boxShadow = "0 5px 15px rgba(0, 0, 0, 0.1)"
+      header.style.padding = '1rem 0';
+      header.style.background = 'rgba(10, 10, 10, 0.85)';
     }
-
-    // Ajouter des animations au défilement
-    addScrollAnimation()
-  })
+  });
 
   // Initialiser les animations au chargement
   addScrollAnimation()
@@ -198,5 +196,34 @@ document.addEventListener("DOMContentLoaded", () => {
       lazyImageObserver.observe(lazyImage)
     })
   }
+  async function fetchGitHubRepos() {
+    const username = 'Yamcha95'; // Ton pseudo
+    try {
+        const response = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=6`);
+        const repos = await response.json();
+        
+        const container = document.querySelector('.github-grid');
+        
+        container.innerHTML = repos.map(repo => `
+            <div class="github-card">
+                <div class="repo-header">
+                    <i class="fab fa-github"></i>
+                    <span class="repo-lang">${repo.language || 'Code'}</span>
+                </div>
+                <h3>${repo.name}</h3>
+                <p>${repo.description || 'Pas de description disponible.'}</p>
+                <div class="repo-stats">
+                    <span>⭐ ${repo.stargazers_count}</span>
+                    <span>🍴 ${repo.forks_count}</span>
+                </div>
+                <a href="${repo.html_url}" target="_blank" class="repo-link">Voir le code</a>
+            </div>
+        `).join('');
+    } catch (error) {
+        console.error("Erreur lors de la récupération GitHub:", error);
+    }
+}
+
+fetchGitHubRepos();
 })
 

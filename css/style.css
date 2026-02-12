@@ -1,16 +1,12 @@
 /* Variables et reset */
 :root {
-  --primary-color: #4ecca3;
-  --secondary-color: #393e46;
-  --dark-color: #232931;
-  --light-color: #eeeeee;
-  --text-color: #333333;
-  --text-light: #777777;
-  --transition: all 0.3s ease;
-  --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-  --border-radius: 4px;
+    --primary-color: #000000;
+    --chrome-silver: #c0c0c0;
+    --chrome-dark: #2c2c2c;
+    --accent-color: #ffffff;
+    --glass: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.1);
 }
-
 * {
   margin: 0;
   padding: 0;
@@ -73,23 +69,31 @@ img[loading="lazy"]:not([src]) {
   opacity: 0;
 }
 
-/* Header */
+/* Barre de Navigation Noir Chromé */
 header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  background-color: rgba(255, 255, 255, 0.95);
-  box-shadow: var(--shadow);
-  z-index: 1000;
-  padding: 1.5rem 0;
-  transition: var(--transition);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    /* Effet Verre Fumé */
+    background: rgba(10, 10, 10, 0.85); 
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    /* Bordure inférieure style Acier Brossé */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 1rem 0;
+    transition: all 0.4s ease;
 }
 
+/* Container pour aligner logo et menu */
 header .container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
 }
 
 header h1 {
@@ -98,7 +102,6 @@ header h1 {
   letter-spacing: 1px;
 }
 
-//
 Ajouter ce style pour le lien dans le h1 du header header h1 a {
   color: var(--text-color);
   text-decoration: none;
@@ -144,6 +147,47 @@ nav ul li a:hover::after,
 nav ul li a.active::after {
   width: 100%;
 }
+/* Liens de navigation */
+.nav-links {
+    display: flex;
+    gap: 3.5rem;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #999; /* Gris acier éteint */
+    font-size: 1.4rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* Effet au survol : Chrome brillant */
+.nav-links a:hover, 
+.nav-links a.active {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+
+/* Barre soulignée style "Laser" */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ffffff, transparent);
+    transition: width 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
 
 .menu-toggle {
   display: none;
@@ -154,75 +198,86 @@ nav ul li a.active::after {
   cursor: pointer;
 }
 
+/* Menu Toggle (Mobile) - Style Chrome */
 .menu-toggle span {
-  display: block;
-  height: 3px;
-  width: 100%;
-  background-color: var(--text-color);
-  transition: var(--transition);
+    background: linear-gradient(90deg, #888, #fff);
+    border-radius: 2px;
 }
 
 /* Hero Section */
 .hero {
-  height: 100vh;
-  background-image: url("/placeholder.svg?height=1080&width=1920");
-  background-size: cover;
-  background-position: center;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  color: white;
-  margin-bottom: 6rem;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                url('../assets/images/hero.jpg') center/cover no-repeat;
+    text-align: center;
+    color: white;
 }
 
-.hero::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.7);
-}
-
-.hero-content {
-  position: relative;
-  z-index: 1;
-  max-width: 80rem;
-  padding: 0 2rem;
+.hero-subtitle {
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    color: var(--chrome-silver);
+    margin-bottom: 1rem;
+    opacity: 0.8;
 }
 
 .hero h2 {
-  font-size: 5rem;
-  margin-bottom: 2rem;
-  letter-spacing: 1px;
+    font-size: clamp(4rem, 8vw, 8rem); /* Taille adaptative */
+    font-weight: 900;
+    background: linear-gradient(180deg, #fff 0%, #888 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 3rem;
 }
 
+/* Boutons Chrome */
+.hero-cta {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+}
+/* Boutons style Chrome/Acier */
 .btn {
   display: inline-block;
-  background-color: var(--primary-color);
-  color: white;
+  background: var(--primary-color);
+  color: #fff;
   padding: 1.2rem 3rem;
   border-radius: var(--border-radius);
-  font-weight: 500;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
+  border: 1px solid #333;
+  position: relative;
+  overflow: hidden;
   transition: var(--transition);
-  border: none;
 }
 
 .btn:hover {
-  background-color: var(--secondary-color);
-  color: white;
-  transform: translateY(-3px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px rgba(255,255,255,0.2);
+    background: var(--accent-color);
+    color: #000;
 }
 
 .btn-small {
   padding: 0.8rem 1.5rem;
   font-size: 1.4rem;
+}
+.btn-primary {
+    background: #fff;
+    color: #000;
+    border: 1px solid #fff;
+}
+
+.btn-outline {
+    background: transparent;
+    color: #fff;
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(5px);
 }
 
 /* Section styles */
@@ -267,6 +322,13 @@ section h2::after {
   border-radius: var(--border-radius);
   box-shadow: var(--shadow);
 }
+.badge {
+    color: var(--secondary-color);
+    letter-spacing: 3px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+}
 
 .about-text {
   flex: 2;
@@ -275,7 +337,39 @@ section h2::after {
 .about-text p {
   margin-bottom: 2rem;
 }
+/* Layout spécifique */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 6rem;
+    align-items: center;
+    padding: 6rem 0;
+}
 
+/* Photo de profil avec bordure chrome */
+.profile-img {
+    border-radius: 12px;
+    filter: grayscale(20%); /* Look pro */
+}
+
+.about-image-wrapper {
+    position: relative;
+}
+
+.about-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 3rem;
+    border-top: 1px solid var(--glass-border);
+    padding-top: 2rem;
+}
+.stat-item strong {
+    display: block;
+    font-size: 2.5rem;
+    background: linear-gradient(to bottom, #fff, #888);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
 /* Skills Section */
 .skills-content {
   text-align: center;
@@ -387,17 +481,12 @@ section h2::after {
   margin-bottom: 0;
 }
 
-.timeline-date {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 15rem;
-  padding: 0.8rem 1.5rem;
-  background-color: var(--primary-color);
-  color: white;
-  text-align: center;
-  border-radius: var(--border-radius);
-  font-weight: 500;
+/* Timeline et Education avec accent Chrome */
+.timeline-date, .education-year {
+  background: var(--tertiary-color);
+  background-image: linear-gradient(145deg, #333, #000); /* Effet relief */
+  border: 1px solid #444;
+  color: #e6e6e6;
 }
 
 .timeline-content {
@@ -421,6 +510,29 @@ section h2::after {
 .timeline-content ul li {
   list-style-type: disc;
   margin-bottom: 0.5rem;
+}
+/* Timeline Modernisée */
+.timeline-modern {
+    border-left: 2px solid var(--tertiary-color);
+    margin-left: 20px;
+    padding-left: 40px;
+}
+
+.timeline-item-modern {
+    position: relative;
+    margin-bottom: 4rem;
+}
+
+.timeline-item-modern::before {
+    content: '';
+    position: absolute;
+    left: -51px;
+    top: 5px;
+    width: 20px;
+    height: 20px;
+    background: #000;
+    border: 3px solid var(--secondary-color);
+    border-radius: 50%;
 }
 
 /* Education Section */
@@ -492,13 +604,149 @@ section h2::after {
   grid-template-columns: repeat(auto-fill, minmax(30rem, 1fr));
   gap: 3rem;
 }
+/* Grille de projets */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 3rem;
+    margin-top: 4rem;
+}
+
+/* Carte Projet Style Chrome */
+.project-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: var(--transition);
+    position: relative;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--secondary-color);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.project-image {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.1);
+}
+
+/* Overlay au survol */
+.project-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.project-card:hover .project-overlay {
+    opacity: 1;
+}
+
+.view-link {
+    color: #fff;
+    border: 1px solid #fff;
+    padding: 1rem 2rem;
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Info sous l'image */
+.project-info {
+    padding: 2.5rem;
+}
+
+.project-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.project-number {
+    font-family: monospace;
+    color: var(--secondary-color);
+    font-size: 1.2rem;
+}
+
+.tech-tag {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--glass-border);
+    color: var(--secondary-color);
+    padding: 0.4rem 1.2rem;
+    border-radius: 4px;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* Boutons de filtre Modernes */
+.projects-filter {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 5rem;
+}
+
+.filter-btn {
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: var(--text-light);
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.filter-btn span {
+    color: var(--secondary-color);
+    margin-right: 5px;
+    font-family: monospace;
+}
+
+.filter-btn.active, .filter-btn:hover {
+    background: #fff;
+    color: #000;
+    border-color: #fff;
+}
+
+/* Cartes de projets */
+.content-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--glass-border);
+    padding: 2.5rem;
+    border-radius: 15px;
+    transition: var(--transition);
+}
+
+.content-card:hover {
+    background: rgba(255,255,255,0.05);
+    border-color: var(--secondary-color);
+    transform: scale(1.02);
+}
 
 .project-card {
   background-color: white;
-  border-radius: var(--border-radius);
-  overflow: hidden;
-  box-shadow: var(--shadow);
-  transition: var(--transition);
+  border: 1px solid #eaeaea;
+  border-radius: 12px; /* Un peu plus arrondi pour le côté premium */
 }
 
 .project-card:hover {
@@ -536,10 +784,11 @@ section h2::after {
   color: var(--text-light);
 }
 
-.project-tech {
-  display: flex;
-  flex-wrap: wrap;
-  margin-bottom: 1.5rem;
+.project-tech span {
+  background: linear-gradient(145deg, #f0f0f0, #e6e6e6);
+  color: var(--tertiary-color);
+  border: 1px solid #ddd;
+  font-weight: 500;
 }
 
 .project-tech span {
@@ -667,4 +916,92 @@ footer .container {
 .fadeIn {
   animation: fadeIn 0.8s ease forwards;
 }
+/* Style du Logo */
+.logo-img {
+    height: 45px; /* Taille idéale pour nav */
+    width: auto;
+    filter: drop-shadow(0 0 5px rgba(255,255,255,0.1));
+    transition: transform 0.3s ease;
+}
 
+.logo-img:hover {
+    transform: scale(1.05) rotate(-2deg);
+}
+/* Indicateur Agent IA (Petit clin d'œil à ton futur projet) */
+.ai-status {
+    position: absolute;
+    bottom: 4rem;
+    font-size: 1.2rem;
+    color: var(--chrome-silver);
+    background: var(--glass);
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    border: 1px solid var(--glass-border);
+}
+.pulse-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #555; /* Gris en veille */
+    border-radius: 50%;
+    margin-right: 10px;
+}
+.chrome-border {
+    padding: 10px;
+    background: linear-gradient(145deg, #ffffff, #8e8e8e);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+.section-title {
+    text-align: left;
+    margin-bottom: 5rem;
+    font-size: 3rem;
+}
+
+.section-title::after {
+    left: 0;
+    transform: none;
+    width: 100px;
+}
+.github-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.github-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 2rem;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.github-card:hover {
+    border-color: #8e8e8e; /* Chrome */
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-5px);
+}
+
+.repo-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    color: #8e8e8e;
+}
+
+.github-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: #fff;
+}
+
+.repo-link {
+    display: inline-block;
+    margin-top: 1.5rem;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    color: #fff;
+    border-bottom: 1px solid #444;
+}

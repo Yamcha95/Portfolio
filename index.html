@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,49 +10,50 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
     <!-- Préchargement des polices pour améliorer les performances -->
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"></noscript>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+        as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
+    </noscript>
 </head>
-<body>
+
+<body class="home-page">
     <header>
         <div class="container">
-            <h1><a href="index.html">Mehdi Beghdadi</a></h1>
+            <div class="logo">
+                <a href="index.html">
+                    <img src="./assets/images/MB_logo.png" alt="Logo MB" class="logo-img">
+                </a>
+            </div>
             <nav>
-                <ul>
-                    <li><a href="a-propos.html">A propos</a></li>
+                <ul class="nav-links">
+                    <li><a href="a-propos.html">À propos</a></li>
                     <li><a href="projets.html">Projets</a></li>
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
             </nav>
             <div class="menu-toggle">
-                <span></span>
-                <span></span>
-                <span></span>
+                <span></span><span></span><span></span>
             </div>
         </div>
     </header>
 
     <main>
         <section class="hero">
-            <div class="overlay"></div>
             <div class="hero-content">
-                <h2>Mehdi Beghdadi</h2>
-                <a href="a-propos.html" class="btn">A PROPOS DE MOI</a>
+                <p class="hero-subtitle">Développeur Fullstack & Passionné IA</p>
+                <h1>Mehdi Beghdadi</h1>
+                <div class="hero-cta">
+                    <a href="projets.html" class="btn btn-primary">Voir mes projets</a>
+                    <a href="a-propos.html" class="btn btn-outline">En savoir plus</a>
+                </div>
+            </div>
+            
+            <div class="ai-status">
+                <span class="pulse-dot"></span> Agent IA : En veille...
             </div>
         </section>
     </main>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 Portfolio. Tous droits réservés.</p>
-            <div class="social-links">
-                <a href="https://github.com/Yamcha95" target="_blank" rel="noopener noreferrer">GitHub</a>
-                <a href="https://www.linkedin.com/in/mehdi-beghdadi-ab6a04201/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            </div>
-        </div>
-    </footer>
-
-    <script src="js/script.js" defer></script>
-</body>
+    </body>
+    
 </html>
-
