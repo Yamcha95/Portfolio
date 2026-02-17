@@ -918,7 +918,7 @@ footer .container {
 }
 /* Style du Logo */
 .logo-img {
-    height: 45px; /* Taille idéale pour nav */
+    height: 100px; /* Taille idéale pour nav */
     width: auto;
     filter: drop-shadow(0 0 5px rgba(255,255,255,0.1));
     transition: transform 0.3s ease;
