@@ -18,7 +18,7 @@
 </head>
 
 <body>
-<header>
+    <header>
         <div class="container">
             <div class="logo">
                 <a href="index.html">
@@ -29,7 +29,7 @@
                 <ul class="nav-links">
                     <li><a href="a-propos.html">À propos</a></li>
                     <li><a href="projets.html">Projets</a></li>
-                    <li><a href="contact.html">Contact</a></li>
+                    <!--<li><a href="contact.html">Contact</a></li>-->
                 </ul>
             </nav>
             <div class="menu-toggle">
@@ -44,18 +44,38 @@
                 <div class="about-grid">
                     <div class="about-image-wrapper">
                         <div class="chrome-border">
-                            <img src="./assets/images/photo-mehdi.jpg" alt="Mehdi Beghdadi" class="profile-img">
+                            <img src="./assets/images/Mehdi.JPG" alt="Mehdi Beghdadi" class="profile-img">
                         </div>
                     </div>
                     <div class="about-text-content">
-                        <span class="badge">Qui suis-je ?</span>
+                        <span class="badge">Master Lead Développeur Fullstack</span>
                         <h2>Mehdi Beghdadi</h2>
-                        <p class="lead">Développeur Fullstack & Architecte Solutions.</p>
-                        <p>Passionné par l'alliance entre le design épuré et la puissance technique, je transforme des
-                            idées complexes en expériences numériques fluides.</p>
+                        <p class="lead">Ingénierie logicielle & Systèmes critiques.</p>
+
+                        <p>Actuellement en <strong>Master à l'ENSITECH Paris</strong>, je forge mon expertise autour de
+                            la conception d'architectures robustes et évolutives. Mon parcours est marqué par une
+                            expérience significative chez <strong>RTE (Réseau de Transport d'Électricité)</strong>, où
+                            j'ai évolué dans des environnements de haute disponibilité garantissant la performance du SI
+                            temps réel.</p>
+
+                        <p>Ma vision du développement repose sur un équilibre entre <strong>rigueur
+                                d'ingénierie</strong> (Tests, Sécurité, Documentation) et <strong>agilité
+                                opérationnelle</strong> pour transformer des besoins métiers complexes en solutions
+                            technologiques performantes.</p>
+
                         <div class="about-stats">
-                            <div class="stat-item"><strong>5+</strong><span>Années</span></div>
-                            <div class="stat-item"><strong>20+</strong><span>Projets</span></div>
+                            <div class="stat-item">
+                                <strong>Expertise</strong>
+                                <span>Fullstack (Java/PHP)</span>
+                            </div>
+                            <div class="stat-item">
+                                <strong>Sécurité</strong>
+                                <span>RBAC & Chiffrement</span>
+                            </div>
+                            <div class="stat-item">
+                                <strong>Ops</strong>
+                                <span>Linux & Systèmes Distribués</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -65,33 +85,107 @@
         <section class="skills-section">
             <div class="container">
                 <h2 class="section-title">Stack Technique</h2>
-                <div class="carousel-container chrome-glass">
-                    <div class="carousel-wrapper">
-                        <div class="carousel">
-                            <div class="carousel-item">
-                                <i class="fab fa-js-square"></i>
-                                <p>JavaScript</p>
-                            </div>
-                        </div>
+                <div class="stack-grid">
+                    <div class="stack-item">
+                        <i class="fab fa-java"></i>
+                        <span>Java (Spring / JEE)</span>
                     </div>
-                    <button class="carousel-control prev">&#10094;</button>
-                    <button class="carousel-control next">&#10095;</button>
+                    <div class="stack-item">
+                        <i class="fab fa-php"></i>
+                        <span>PHP (Symfony)</span>
+                    </div>
+                    <div class="stack-item">
+                        <i class="fab fa-node-js"></i>
+                        <span>Node.js</span>
+                    </div>
+
+                    <div class="stack-item">
+                        <i class="fab fa-react"></i>
+                        <span>React</span>
+                    </div>
+                    <div class="stack-item">
+                        <i class="fab fa-angular"></i>
+                        <span>Angular</span>
+                    </div>
+                    <div class="stack-item">
+                        <i class="fab fa-js"></i>
+                        <span>JavaScript / TS</span>
+                    </div>
+
+                    <div class="stack-item">
+                        <i class="fas fa-database"></i>
+                        <span>PostgreSQL / MySQL</span>
+                    </div>
+                    <div class="stack-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Sécurité & Chiffrement</span>
+                    </div>
+                    <div class="stack-item">
+                        <i class="fab fa-git-alt"></i>
+                        <span>Git & Agile</span>
+                    </div>
+                    <div class="stack-item">
+                        <i class="fab fa-linux"></i>
+                        <span>Linux / RTE Ops</span>
+                    </div>
                 </div>
             </div>
         </section>
 
         <section class="experience-section">
             <div class="container">
-                <h2 class="section-title">Parcours</h2>
+                <h2 class="section-title">Parcours & Expériences</h2>
                 <div class="timeline-modern">
+
                     <div class="timeline-item-modern">
-                        <div class="time-mark">2023 - Présent</div>
+                        <div class="time-mark">2024 - 2025 | Master Lead Dev</div>
                         <div class="content-card">
-                            <h3>Développeur Full Stack</h3>
-                            <span class="company">Entreprise XYZ</span>
-                            <p>Architecture microservices et optimisation haute performance.</p>
+                            <h3>Conception de Plateforme Médicale Intelligente</h3>
+                            <span class="company">Projet Académique Majeur (Master 1)</span>
+                            <p>Développement d'une solution Fullstack pour l'automatisation du cycle de vie clinique :
+                            </p>
+                            <ul class="exp-list">
+                                <li><strong>Workflow :</strong> Mise en place d'alertes automatiques sur seuils
+                                    critiques.</li>
+                                <li><strong>Sécurité :</strong> Architecture RBAC pour la gestion stricte des accès
+                                    praticiens.</li>
+                                <li><strong>Stack :</strong> Spring Boot, React, PostgreSQL, Modèles prédictifs.</li>
+                            </ul>
                         </div>
                     </div>
+
+                    <div class="timeline-item-modern">
+                        <div class="time-mark">2022 - 2024 | RTE (Alternance)</div>
+                        <div class="content-card">
+                            <h3>Configurateur de Systèmes Critiques</h3>
+                            <span class="company">Réseau de Transport d'Électricité</span>
+                            <p>Garant de la haute disponibilité du réseau électrique français (SI Temps Réel) :</p>
+                            <ul class="exp-list">
+                                <li><strong>Systèmes :</strong> Maintenance opérationnelle de systèmes distribués sous
+                                    Linux/Unix.</li>
+                                <li><strong>Optimisation :</strong> Ajustement des composants pour respecter les
+                                    contraintes de sécurité.</li>
+                                <li><strong>Méthodologie :</strong> Travail en environnement Agile (Daily,
+                                    Retrospectives).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item-modern">
+                        <div class="time-mark">2022 | Stage Développeur Web</div>
+                        <div class="content-card">
+                            <h3>Digitalisation du Tunnel de Vente</h3>
+                            <span class="company">Secteur Automobile</span>
+                            <p>Conception d'outils digitaux pour l'optimisation des performances commerciales :</p>
+                            <ul class="exp-list">
+                                <li><strong>Développement :</strong> Création d'un catalogue interactif et d'un tunnel
+                                    de commande.</li>
+                                <li><strong>Data :</strong> Tableaux de bord BI pour le suivi des KPI de vente.</li>
+                                <li><strong>Stack :</strong> Symfony, MySQL, Twig, PHPUnit.</li>
+                            </ul>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </section>
