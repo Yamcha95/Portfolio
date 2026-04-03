@@ -72,30 +72,4 @@ Le portfolio expose des réalisations issues de mon parcours académique et prof
 
 ---
 
-## 📦 Installation & Déploiement
-
-Le site est statique et hébergé via **GitHub Pages**.
-
-1. Clonez le dépôt : `git clone https://github.com/Yamcha95/Portfolio.git`
-2. Lancez `index.html` dans votre navigateur ou via un serveur local (Live Server).
-
----
-
-## 📄 Contact & CV
-
-* 
-**LinkedIn** : [Mehdi Beghdadi](https://www.linkedin.com/in/mehdi-beghdadi-ab6a04201/) 
-
-
-* 
-**Localisation** : Vauréal, France 
-
-
-* 
-**Formation actuelle** : Master Lead Développeur Fullstack @ ENSITECH 
-
-
-
----
-
 *Dépôt maintenu par Mehdi Beghdadi. © 2025.*
