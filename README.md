@@ -1,75 +1,24 @@
-# 🌐 Portfolio Professionnel | Mehdi Beghdadi
+# Portfolio 3D — Mehdi Beghdadi
 
-Bienvenue sur le dépôt de mon portfolio. Ce projet n'est pas seulement une vitrine, c'est une démonstration d'ingénierie logicielle appliquée à ma propre identité numérique.
+Portfolio / CV 3D interactif de **Mehdi Beghdadi**, Lead Développeur Full Stack — Intégration IA.
 
-Architecte de solutions résilientes, je combine mon expérience en **systèmes critiques (RTE)** et ma formation de **Lead Développeur Fullstack à l'ENSITECH**  pour concevoir des applications performantes.
+Concept « Réseau d'Agents / Cerveau 3D » : scène Three.js en arrière-plan fixe, nœuds connectés et particules qui réagissent à la souris et au scroll, avatar de dos qui code, caméra pilotée au scroll entre les sections (Hero, Expérience BizLab / MyIntranet, Compétences, Projets, Parcours & Contact). Mode CV classique et bouton d'activation/désactivation de la 3D inclus.
 
----
+## Contenu
 
-## 🚀 Projets Phares
+- `index.html` — page unique autonome (Three.js embarqué, Inter + JetBrains Mono), aucun build requis
+- `CV_Mehdi_alternance.pdf` — CV PDF téléchargeable depuis le portfolio
 
-Le portfolio expose des réalisations issues de mon parcours académique et professionnel, notamment :
+## Lancer en local
 
-* 
-**Système de Suivi Clinique Intelligent** : Architecture microservices avec gestion fine des habilitations (RBAC).
+Ouvrir `index.html` dans un navigateur, ou servir le dossier :
 
+```bash
+npx serve .
+```
 
-* 
-**Lock Safer** : Coffre-fort numérique utilisant des algorithmes de chiffrement pour la confidentialité des données.
+## Contact
 
-
-* 
-**Digitalisation Automobile** : Optimisation de tunnel de vente avec tableaux de bord BI interactifs.
-
-
-* 
-**Maintenance RTE** : Monitoring et configuration de systèmes distribués en environnement Linux/Unix.
-
-
-
----
-
-## 🛠️ Stack Technique & Expertise
-
-### **Core Development**
-
-* 
-**Back-end** : Java (Spring Boot / JEE), PHP (Symfony / SymfonyUnit).
-
-
-* 
-**Front-end** : React, Angular, JavaScript (ES6+), HTML5/CSS3 (Grid/Flexbox).
-
-
-* 
-**Bases de données** : PostgreSQL, MySQL, Redis, MongoDB (Polyglot Persistence).
-
-
-
-### **Architecture & Ops**
-
-* 
-**Systèmes** : Environnements Linux/Unix, Maintenance de systèmes distribués critiques.
-
-
-* 
-**Méthodes** : Agilité (Scrum/Kanban), Versioning Git, CI/CD, Tests unitaires.
-
-
-* 
-**Sécurité** : Implémentation de protocoles de chiffrement, sécurité par rôles (RBAC).
-
-
-
----
-
-## 📈 Fonctionnalités du Site
-
-* **Design Noir Chromé** : Interface haut de gamme axée sur l'expérience utilisateur et la lisibilité technique.
-* **Filtrage Dynamique** : Système de tri des projets par catégorie (Web, Mobile, Autres).
-* **Intégration API GitHub** : Flux en temps réel de mes derniers dépôts publics pour une transparence totale sur mon activité.
-* **Responsive Design** : Optimisation complète pour desktop, tablettes et mobiles via un système de grille personnalisé.
-
----
-
-*Dépôt maintenu par Mehdi Beghdadi. © 2025.*
+- Email : beghdadimehdi95@gmail.com
+- LinkedIn : https://www.linkedin.com/in/mehdi-beghdadi-ab6a04201
+- GitHub : https://github.com/Yamcha95
