@@ -278,6 +278,83 @@
     font-family:var(--mono);font-size:11.5px;color:#a5f3fc;
     padding:4px 9px;border-radius:999px;border:1px solid rgba(34,211,238,.28);background:rgba(34,211,238,.07);
   }
+  .project{display:flex;flex-direction:column}
+  .project .stack{margin-bottom:18px}
+
+  /* ---------- GitHub live state ---------- */
+  .gh-summary{
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    padding:16px 20px;margin-bottom:16px;
+  }
+  .gh-summary .gh-avatar{
+    width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;
+    border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.08);color:var(--cyan);
+  }
+  .gh-summary .gh-avatar svg{width:22px;height:22px}
+  .gh-summary .gh-who{flex:1 1 260px;min-width:0}
+  .gh-summary .gh-who a{
+    font-family:var(--mono);font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;
+  }
+  .gh-summary .gh-who a:hover{color:var(--cyan)}
+  .gh-summary .gh-who p{margin:3px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+  .gh-live-badge{
+    display:inline-flex;align-items:center;gap:8px;flex:none;
+    font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    padding:7px 12px;border-radius:999px;border:1px solid rgba(52,211,153,.4);
+    background:rgba(6,40,30,.5);color:#6ee7b7;
+  }
+  .gh-live-badge.is-error{border-color:rgba(148,178,255,.3);background:rgba(11,18,33,.6);color:var(--muted)}
+  .gh-refresh{
+    display:inline-flex;align-items:center;gap:8px;flex:none;
+    padding:9px 14px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(11,18,33,.72);color:var(--ink);
+    font-family:var(--mono);font-size:12.5px;font-weight:500;
+    transition:border-color .2s,color .2s;
+  }
+  .gh-refresh:hover{border-color:rgba(34,211,238,.55);color:var(--cyan)}
+  .gh-refresh:disabled{opacity:.6;cursor:default}
+  .gh-refresh svg{width:14px;height:14px}
+  .gh-refresh.spinning svg{animation:ghSpin .8s linear infinite}
+  @keyframes ghSpin{to{transform:rotate(360deg)}}
+
+  .gh-live{
+    position:relative;z-index:1;margin-top:auto;padding-top:16px;
+    border-top:1px dashed rgba(148,178,255,.16);
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .gh-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .gh-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--mono);font-size:11.5px;font-weight:600;
+    padding:6px 11px;border-radius:999px;border:1px solid var(--line-soft);
+    background:rgba(125,211,252,.05);color:#c6d4ee;
+  }
+  .gh-dot{width:8px;height:8px;border-radius:50%;flex:none;background:#64748b}
+  .gh-dot.is-active{background:var(--emerald);box-shadow:0 0 10px var(--emerald);animation:pulse 2.4s infinite}
+  .gh-dot.is-pause{background:#fbbf24;box-shadow:0 0 8px rgba(251,191,36,.65)}
+  .gh-dot.is-private{background:#94a3b8}
+  .gh-dot.is-pending{background:var(--cyan);box-shadow:0 0 9px rgba(34,211,238,.8);animation:pulse 1.2s infinite}
+  .gh-dot.is-error{background:#f87171;box-shadow:0 0 8px rgba(248,113,113,.6)}
+  .gh-lang,.gh-stars{
+    display:inline-flex;align-items:center;gap:6px;
+    font-family:var(--mono);font-size:11.5px;color:var(--muted);
+  }
+  .gh-lang[hidden],.gh-stars[hidden]{display:none}
+  .gh-lang i{width:9px;height:9px;border-radius:50%;background:var(--cyan);flex:none}
+  .gh-stars{margin-left:auto;color:#fcd34d}
+  .gh-meta{margin:0;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--faint)}
+  .gh-link{
+    display:flex;align-items:center;gap:9px;
+    padding:10px 13px;border-radius:11px;text-decoration:none;
+    border:1px solid var(--line-soft);background:rgba(125,211,252,.04);
+    font-family:var(--mono);font-size:12.5px;font-weight:500;color:#d7e6fb;
+    transition:border-color .2s,background .2s,color .2s;
+  }
+  .gh-link:hover{border-color:rgba(34,211,238,.55);background:rgba(34,211,238,.09);color:#fff}
+  .gh-link svg{width:15px;height:15px;flex:none;color:var(--cyan)}
+  .gh-link .gh-link-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .gh-link .gh-arrow{flex:none;color:var(--faint);transition:transform .2s,color .2s}
+  .gh-link:hover .gh-arrow{transform:translate(2px,-2px);color:var(--cyan)}
 
   /* ---------- Parcours & contact ---------- */
   .parcours{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
@@ -341,6 +418,8 @@
     html{scroll-behavior:auto}
     .rv{opacity:1;transform:none;transition:none}
     .status i,.scroll-hint svg{animation:none}
+    .gh-dot.is-active,.gh-dot.is-pending,.gh-refresh.spinning svg{animation:none}
+    .gh-link,.gh-refresh{transition:none}
     .btn,.project,.contact-item{transition:none}
     .btn:hover,.project:hover,a.contact-item:hover{transform:none}
     #coderBackdrop *{animation:none !important}
@@ -664,42 +743,130 @@
   <section id="projets" data-section="3">
     <p class="kicker rv">03 / Projets personnels</p>
     <h2 class="rv d1">Projets</h2>
+
+    <div class="card gh-summary rv d2">
+      <span class="gh-avatar" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      </span>
+      <div class="gh-who">
+        <a href="https://github.com/Yamcha95" target="_blank" rel="noopener">github.com/Yamcha95</a>
+        <p id="ghSummaryText" aria-live="polite">Connexion à l'API GitHub — récupération de l'état des projets…</p>
+      </div>
+      <span class="gh-live-badge" id="ghLiveBadge"><span class="gh-dot is-pending" id="ghLiveDot"></span><span id="ghLiveLabel">Connexion…</span></span>
+      <button class="gh-refresh" id="ghRefresh" type="button" aria-label="Actualiser l'état GitHub des projets">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        Actualiser
+      </button>
+    </div>
+
     <div class="projects">
-      <article class="card project rv d1" style="--dot:#22d3ee">
+      <article class="card project rv d1" style="--dot:#22d3ee" data-project="carepathia">
         <div class="node-dot"></div>
         <h3>CarePathIA</h3>
         <p>Plateforme de parcours de soins : API Spring Boot, interface React et données PostgreSQL.</p>
         <div class="stack"><span>Spring Boot</span><span>React</span><span>PostgreSQL</span></div>
+        <div class="gh-live">
+          <div class="gh-row">
+            <span class="gh-badge"><span class="gh-dot is-private"></span><span class="gh-state">Repo privé / non publié</span></span>
+            <span class="gh-lang" hidden><i></i><span></span></span>
+            <span class="gh-stars" hidden></span>
+          </div>
+          <p class="gh-meta">Pas de repo public sur GitHub pour ce projet.</p>
+          <a class="gh-link" href="https://github.com/Yamcha95" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            <span class="gh-link-label">Profil GitHub — Yamcha95</span><span class="gh-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
       </article>
-      <article class="card project rv d2" style="--dot:#34d399">
+      <article class="card project rv d2" style="--dot:#34d399" data-project="locksafer">
         <div class="node-dot"></div>
         <h3>Lock Safer</h3>
         <p>Gestionnaire de mots de passe avec authentification à deux facteurs (2FA).</p>
         <div class="stack"><span>Symfony</span><span>MySQL</span><span>2FA</span></div>
+        <div class="gh-live">
+          <div class="gh-row">
+            <span class="gh-badge"><span class="gh-dot is-pending"></span><span class="gh-state">Connexion GitHub…</span></span>
+            <span class="gh-lang" hidden><i></i><span></span></span>
+            <span class="gh-stars" hidden></span>
+          </div>
+          <p class="gh-meta">Yamcha95/LockSafer · état en direct via l'API GitHub</p>
+          <a class="gh-link" href="https://github.com/Yamcha95/LockSafer" target="_blank" rel="noopener" aria-label="Voir le repo LockSafer sur GitHub">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            <span class="gh-link-label">Yamcha95/LockSafer</span><span class="gh-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
       </article>
-      <article class="card project rv d3" style="--dot:#38bdf8">
+      <article class="card project rv d3" style="--dot:#38bdf8" data-project="dashboard-alternance">
         <div class="node-dot"></div>
         <h3>Dashboard-Alternance</h3>
         <p>Scraper Node.js qui agrège et suit les offres d'alternance dans un tableau de bord.</p>
         <div class="stack"><span>Node.js</span><span>Scraping</span></div>
+        <div class="gh-live">
+          <div class="gh-row">
+            <span class="gh-badge"><span class="gh-dot is-pending"></span><span class="gh-state">Connexion GitHub…</span></span>
+            <span class="gh-lang" hidden><i></i><span></span></span>
+            <span class="gh-stars" hidden></span>
+          </div>
+          <p class="gh-meta">Yamcha95/Dashboard-Alternance · état en direct via l'API GitHub</p>
+          <a class="gh-link" href="https://github.com/Yamcha95/Dashboard-Alternance" target="_blank" rel="noopener" aria-label="Voir le repo Dashboard-Alternance sur GitHub">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            <span class="gh-link-label">Yamcha95/Dashboard-Alternance</span><span class="gh-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
       </article>
-      <article class="card project rv d1" style="--dot:#2dd4bf">
+      <article class="card project rv d1" style="--dot:#2dd4bf" data-project="kzn-street">
         <div class="node-dot"></div>
         <h3>KZN-Street</h3>
         <p>Application mobile Flutter connectée à Firebase.</p>
         <div class="stack"><span>Flutter</span><span>Firebase</span></div>
+        <div class="gh-live">
+          <div class="gh-row">
+            <span class="gh-badge"><span class="gh-dot is-private"></span><span class="gh-state">Repo privé / non publié</span></span>
+            <span class="gh-lang" hidden><i></i><span></span></span>
+            <span class="gh-stars" hidden></span>
+          </div>
+          <p class="gh-meta">Pas de repo public sur GitHub pour ce projet.</p>
+          <a class="gh-link" href="https://github.com/Yamcha95" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            <span class="gh-link-label">Profil GitHub — Yamcha95</span><span class="gh-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
       </article>
-      <article class="card project rv d2" style="--dot:#60a5fa">
+      <article class="card project rv d2" style="--dot:#60a5fa" data-project="analyse-video-football">
         <div class="node-dot"></div>
         <h3>Analyse vidéo de matchs de football</h3>
         <p>Traitement et analyse d'images de matchs de football en Python.</p>
         <div class="stack"><span>Python</span><span>Vision</span></div>
+        <div class="gh-live">
+          <div class="gh-row">
+            <span class="gh-badge"><span class="gh-dot is-private"></span><span class="gh-state">Repo privé / non publié</span></span>
+            <span class="gh-lang" hidden><i></i><span></span></span>
+            <span class="gh-stars" hidden></span>
+          </div>
+          <p class="gh-meta">Pas de repo public sur GitHub pour ce projet.</p>
+          <a class="gh-link" href="https://github.com/Yamcha95" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            <span class="gh-link-label">Profil GitHub — Yamcha95</span><span class="gh-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
       </article>
-      <article class="card project rv d3" style="--dot:#a78bfa">
+      <article class="card project rv d3" style="--dot:#a78bfa" data-project="miaulis">
         <div class="node-dot"></div>
         <h3>Miaulis</h3>
         <p>Boutique e-commerce Shopify et campagnes Meta Ads, de la fiche produit à l'acquisition.</p>
         <div class="stack"><span>Shopify</span><span>Meta Ads</span></div>
+        <div class="gh-live">
+          <div class="gh-row">
+            <span class="gh-badge"><span class="gh-dot is-private"></span><span class="gh-state">Repo privé / non publié</span></span>
+            <span class="gh-lang" hidden><i></i><span></span></span>
+            <span class="gh-stars" hidden></span>
+          </div>
+          <p class="gh-meta">Boutique Shopify en ligne — pas de repo public sur GitHub.</p>
+          <a class="gh-link" href="https://miaulis-store.myshopify.com" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span class="gh-link-label">Voir la boutique Miaulis</span><span class="gh-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
       </article>
     </div>
   </section>
@@ -1194,6 +1361,197 @@
       measure();
     }, 0);
   });
+})();
+</script>
+<script>
+/* ---------- État GitHub en direct (API publique, sans token) ---------- */
+(function(){
+  "use strict";
+  var API_URL = 'https://api.github.com/users/Yamcha95/repos?per_page=100';
+  var ACTIVE_DAYS = 90; /* push plus récent que ça = « Actif », sinon « En pause » */
+
+  /* Projet affiché -> noms de repo possibles sur github.com/Yamcha95.
+     Si un repo privé/non publié devient public sous un de ces noms,
+     sa carte se connecte automatiquement au prochain chargement. */
+  var PROJECT_REPOS = {
+    'carepathia': ['CarePathIA', 'CarePath-IA'],
+    'locksafer': ['LockSafer', 'Lock-Safer'],
+    'dashboard-alternance': ['Dashboard-Alternance'],
+    'kzn-street': ['KZN-Street', 'KZNStreet'],
+    'analyse-video-football': ['Analyse-video-football', 'AnalyseVideoFootball', 'Football-Video-Analysis'],
+    'miaulis': ['Miaulis']
+  };
+  var LANG_COLORS = {
+    'JavaScript':'#f1e05a','TypeScript':'#5aa2e0','Python':'#6cb3e8','PHP':'#8b9bdb',
+    'Java':'#e0a458','HTML':'#f0836a','CSS':'#b18ae0','Dockerfile':'#9db8c4',
+    'Dart':'#5fd4c4','Shell':'#a7f3d0','Vue':'#6ee7b7'
+  };
+
+  var summaryText = document.getElementById('ghSummaryText');
+  var liveBadge = document.getElementById('ghLiveBadge');
+  var liveDot = document.getElementById('ghLiveDot');
+  var liveLabel = document.getElementById('ghLiveLabel');
+  var refreshBtn = document.getElementById('ghRefresh');
+  if (!summaryText || !refreshBtn) return;
+
+  function plural(n, one, many){ return n + ' ' + (n > 1 ? many : one); }
+  function relativeFr(date){
+    var sec = Math.max(0, (Date.now() - date.getTime()) / 1000);
+    if (sec < 90) return "à l'instant";
+    var min = sec / 60;
+    if (min < 60) return 'il y a ' + plural(Math.round(min), 'minute', 'minutes');
+    var hours = min / 60;
+    if (hours < 24) return 'il y a ' + plural(Math.round(hours), 'heure', 'heures');
+    var days = hours / 24;
+    if (days < 7) return 'il y a ' + plural(Math.round(days), 'jour', 'jours');
+    if (days < 30) return 'il y a ' + plural(Math.round(days / 7), 'semaine', 'semaines');
+    if (days < 365) return 'il y a ' + plural(Math.max(1, Math.round(days / 30.44)), 'mois', 'mois');
+    var years = days / 365.25;
+    if (years < 2) return 'il y a 1 an';
+    return 'il y a ' + plural(Math.round(years), 'an', 'ans');
+  }
+  function dateFr(date){
+    try {
+      return date.toLocaleDateString('fr-FR', { day:'numeric', month:'short', year:'numeric' });
+    } catch (e) { return date.toISOString().slice(0, 10); }
+  }
+  function timeFr(date){
+    try {
+      return date.toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' });
+    } catch (e) { return ''; }
+  }
+
+  function setBadge(card, dotClass, label){
+    var dot = card.querySelector('.gh-dot');
+    var state = card.querySelector('.gh-state');
+    if (dot) dot.className = 'gh-dot ' + dotClass;
+    if (state) state.textContent = label;
+  }
+
+  function applyRepo(card, repo){
+    var pushed = new Date(repo.pushed_at);
+    var ageDays = (Date.now() - pushed.getTime()) / 86400000;
+    var active = ageDays <= ACTIVE_DAYS;
+    setBadge(card, active ? 'is-active' : 'is-pause', active ? 'Actif' : 'En pause');
+
+    var lang = card.querySelector('.gh-lang');
+    if (lang){
+      if (repo.language){
+        lang.hidden = false;
+        lang.querySelector('i').style.background = LANG_COLORS[repo.language] || '#22d3ee';
+        lang.querySelector('span').textContent = repo.language;
+      } else {
+        lang.hidden = true;
+      }
+    }
+    var stars = card.querySelector('.gh-stars');
+    if (stars){
+      stars.hidden = false;
+      stars.textContent = '★ ' + (repo.stargazers_count || 0);
+      stars.title = plural(repo.stargazers_count || 0, 'étoile', 'étoiles') + ' sur GitHub';
+    }
+    var meta = card.querySelector('.gh-meta');
+    if (meta){
+      meta.textContent = 'Dernier push ' + relativeFr(pushed) + ' · ' + dateFr(pushed) +
+        (repo.forks_count ? ' · ' + plural(repo.forks_count, 'fork', 'forks') : '');
+      meta.title = 'Dernier push : ' + pushed.toLocaleString('fr-FR');
+    }
+    var link = card.querySelector('.gh-link');
+    if (link && repo.html_url){
+      link.href = repo.html_url;
+      var label = link.querySelector('.gh-link-label');
+      if (label) label.textContent = repo.full_name;
+    }
+  }
+
+  function applyPrivate(card){
+    setBadge(card, 'is-private', 'Repo privé / non publié');
+    var lang = card.querySelector('.gh-lang'); if (lang) lang.hidden = true;
+    var stars = card.querySelector('.gh-stars'); if (stars) stars.hidden = true;
+    /* le lien et le texte statiques de la carte restent tels quels :
+       profil GitHub, ou boutique pour Miaulis — jamais de lien cassé */
+  }
+
+  function applyUnavailable(){
+    document.querySelectorAll('[data-project]').forEach(function(card){
+      var aliases = PROJECT_REPOS[card.getAttribute('data-project')] || [];
+      var knownPublic = aliases.some(function(name){
+        return name === 'LockSafer' || name === 'Dashboard-Alternance';
+      });
+      if (knownPublic){
+        setBadge(card, 'is-error', 'État GitHub indisponible');
+        var meta = card.querySelector('.gh-meta');
+        if (meta) meta.textContent = 'Impossible de joindre l\'API GitHub — le lien du repo reste actif.';
+      }
+      /* les projets non publiés gardent leur état statique honnête */
+    });
+    liveBadge.classList.add('is-error');
+    liveDot.className = 'gh-dot is-error';
+    liveLabel.textContent = 'Indisponible';
+    summaryText.textContent = 'État GitHub indisponible pour le moment (réseau ou limite API) — les liens des projets restent actifs.';
+  }
+
+  function applySummary(repos){
+    var latest = null;
+    repos.forEach(function(repo){
+      if (!latest || new Date(repo.pushed_at) > new Date(latest.pushed_at)) latest = repo;
+    });
+    var text = plural(repos.length, 'repo public', 'repos publics');
+    if (latest){
+      text += ' · dernier push ' + relativeFr(new Date(latest.pushed_at)) + ' (' + latest.name + ')';
+    }
+    text += ' · état récupéré à ' + timeFr(new Date());
+    summaryText.textContent = text;
+    liveBadge.classList.remove('is-error');
+    var latestAge = latest ? (Date.now() - new Date(latest.pushed_at).getTime()) / 86400000 : Infinity;
+    liveDot.className = 'gh-dot ' + (latestAge <= ACTIVE_DAYS ? 'is-active' : 'is-pause');
+    liveLabel.textContent = 'En direct';
+  }
+
+  var loading = false;
+  function loadGitHub(){
+    if (loading) return;
+    loading = true;
+    refreshBtn.disabled = true;
+    refreshBtn.classList.add('spinning');
+
+    var controller = ('AbortController' in window) ? new AbortController() : null;
+    var timer = controller ? setTimeout(function(){ controller.abort(); }, 9000) : null;
+
+    fetch(API_URL, {
+      headers: { 'Accept': 'application/vnd.github+json' },
+      cache: 'no-store',
+      signal: controller ? controller.signal : undefined
+    }).then(function(res){
+      if (!res.ok) throw new Error('GitHub API ' + res.status);
+      return res.json();
+    }).then(function(repos){
+      if (!Array.isArray(repos)) throw new Error('Réponse GitHub inattendue');
+      var byName = {};
+      repos.forEach(function(repo){ byName[String(repo.name).toLowerCase()] = repo; });
+
+      document.querySelectorAll('[data-project]').forEach(function(card){
+        var aliases = PROJECT_REPOS[card.getAttribute('data-project')] || [];
+        var repo = null;
+        for (var i = 0; i < aliases.length && !repo; i++){
+          repo = byName[aliases[i].toLowerCase()] || null;
+        }
+        if (repo) applyRepo(card, repo);
+        else applyPrivate(card);
+      });
+      applySummary(repos);
+    }).catch(function(){
+      applyUnavailable();
+    }).then(function(){
+      if (timer) clearTimeout(timer);
+      loading = false;
+      refreshBtn.disabled = false;
+      refreshBtn.classList.remove('spinning');
+    });
+  }
+
+  refreshBtn.addEventListener('click', loadGitHub);
+  loadGitHub();
 })();
 </script>
 </body>
